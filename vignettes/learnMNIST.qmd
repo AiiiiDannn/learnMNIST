@@ -18,3 +18,14 @@ m1 = glm(y~., data=mydf, family="binomial")
 summary(m1)
 boxplot(split(predict(m1, type="response"), mydf$y))
 ```
+
+```
+prob <- predict(m1, type = "response")
+
+boxplot(
+  prob ~ allm$train$labels,
+  xlab = "Actual digit",
+  ylab = "Predicted probability of being 4"
+)
+## Digits 6, 7, and 9 tend to receive higher predicted probabilities of being 4, especially digit 9. This suggests that the model has more difficulty distinguishing these digits from 4.
+```
