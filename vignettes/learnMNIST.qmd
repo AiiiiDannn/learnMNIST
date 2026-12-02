@@ -33,6 +33,7 @@ boxplot(
   xlab = "Actual digit",
   ylab = "Predicted probability of being 4"
 )
+```
 ## Digits 6, 7, and 9 tend to receive higher predicted probabilities of being 4, especially digit 9. This suggests that the model has more difficulty distinguishing these digits from 4.
 ```{r dig}
 par(mfrow=c(4,4), mar=c(3,2,2,2))
