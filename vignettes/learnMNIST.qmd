@@ -13,6 +13,14 @@ library(cluster)
 cl1 = kmeans(pca$x, 10)
 table(cl1$cluster-1, allm$train$labels)
 
+```{r chk3}
+library(irlba)
+pca = prcomp_irlba(allm$train$images*1.0, 10)
+pairs(pca$x[,1:10], pch=".", col=factor(allm$train$labels))
+
+# tried out 10 PCA and saw that separation improved in PCA4
+```
+
 mydf = data.frame(y = ifelse(allm$train$labels==4, 1, 0), pca$x)
 m1 = glm(y~., data=mydf, family="binomial")
 summary(m1)
