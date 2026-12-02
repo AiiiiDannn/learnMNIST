@@ -29,3 +29,19 @@ par(mfrow=c(4,4), mar=c(3,2,2,2))
 tail(order(predict(m1, type="response")), 16) -> inds
 for (i in 1:16)image(im1 <- matrix(allm$train$images[inds[i],], 28)[,28:1])
 ```
+
+
+## Visualizing the average image of each digit
+
+```{r average-digits}
+par(mfrow=c(2,5), mar=c(1,1,2,1))
+
+for (d in 0:9) {
+  avg = colMeans(allm$train$images[allm$train$labels == d,])
+  image(matrix(avg, 28)[,28:1],
+        main=d, col=gray.colors(256),
+        axes=FALSE, asp=1, zlim=c(0,255))
+}
+
+par(mfrow=c(1,1))
+```
