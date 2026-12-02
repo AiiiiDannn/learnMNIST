@@ -24,6 +24,17 @@ m1 = glm(y~., data=mydf, family="binomial")
 summary(m1)
 boxplot(split(predict(m1, type="response"), mydf$y))
 ```
+# Here is material from Jialing Yuan
+```{r lkprobs}
+prob <- predict(m1, type = "response")
+
+boxplot(
+  prob ~ allm$train$labels,
+  xlab = "Actual digit",
+  ylab = "Predicted probability of being 4"
+)
+```
+## Digits 6, 7, and 9 tend to receive higher predicted probabilities of being 4, especially digit 9. This suggests that the model has more difficulty distinguishing these digits from 4.
 ```{r dig}
 par(mfrow=c(4,4), mar=c(3,2,2,2))
 tail(order(predict(m1, type="response")), 16) -> inds
@@ -31,7 +42,7 @@ for (i in 1:16)image(im1 <- matrix(allm$train$images[inds[i],], 28)[,28:1])
 ```
 
 
-## Visualizing the average image of each digit
+# Visualizing the average image of each digit - AiiiiDannnn
 
 ```{r average-digits}
 par(mfrow=c(2,5), mar=c(1,1,2,1))
@@ -44,4 +55,35 @@ for (d in 0:9) {
 }
 
 par(mfrow=c(1,1))
+```
+
+# Here is material from Leo's PR
+```{r chk2}
+#library(caret) - a number of steps are not necessary
+#library(dslabs)
+if (!exists("allm")) allm = read_mnist()
+#str(allm)
+#library(irlba)
+#pca = prcomp_irlba(allm$train$images*1.0, 5)
+#pairs(pca$x[,1:5], pch=".", col=factor(allm$train$labels))
+pca1 = prcomp_irlba(allm$train$images*1.0, 10)
+plot(pca)
+plot(pca1)  # shows variance captured is substantial
+#library(cluster) - do not repeat
+#cl1 = kmeans(pca$x, 10)
+#table(cl1$cluster-1, allm$train$labels)
+
+#mydf = data.frame(y = ifelse(allm$train$labels==4, 1, 0), pca$x)
+mydf1 = data.frame(y = ifelse(allm$train$labels==4, 1, 0), pca1$x)
+#m1 = glm(y~., data=mydf, family="binomial")
+m2 = glm(y~., data=mydf1, family="binomial")
+#summary(m1)
+summary(m2)
+boxplot(split(predict(m1, type="response"), mydf$y))  # can a more concise comparison be made?
+boxplot(split(predict(m2, type="response"), mydf1$y))
+par(mfrow=c(4,4), mar=c(3,2,2,2))
+tail(order(predict(m1, type="response")), 16) -> inds
+tail(order(predict(m2, type="response")), 16) -> inds1
+for (i in 1:16)image(im2 <- matrix(allm$train$images[inds[i],], 28)[,28:1])
+for (i in 1:16)image(im2 <- matrix(allm$train$images[inds1[i],], 28)[,28:1]) # nice!
 ```
