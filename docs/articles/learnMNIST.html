@@ -110,16 +110,16 @@
 <div class="cell-output cell-output-stdout">
 <pre><code>
        0    1    2    3    4    5    6    7    8    9
-  0  211    3  224 1493    1  935   45    2 1281   50
-  1 2571    0   57   68    1  230   36   43   27   20
-  2   67   24 3632   90  234   70 2986   33  113    6
-  3   21 6546  632  332  342  785  590  591  445  300
-  4  152    1  243   11 1344   63 1933   83   61  545
-  5  317  107  142  766   91 1332  195  152 2325  239
-  6   22    4   28   41 1857  500    4 3143  199 2349
-  7 2478    0   89   33    6   31   55    6   21   11
-  8   15   24  108  217 1966  315   11 2207  270 2364
-  9   69   33  803 3080    0 1160   63    5 1109   65</code></pre>
+  0   69   39  804 3042    0 1142   62    5 1094   64
+  1  203    3  223 1513    1  948   46    2 1258   50
+  2  156    1  248   10 1328   63 1955   78   59  541
+  3 2569    0   55   68    1  222   36   44   27   20
+  4   66   24 3636   97  238   71 2979   33  120    6
+  5   16   23  110  214 1983  314   11 2205  272 2364
+  6  322  103  141  782   88 1343  184  147 2358  241
+  7 2479    0   90   33    6   31   56    6   20   11
+  8   22    4   29   41 1859  505    4 3153  199 2351
+  9   21 6545  622  331  338  782  585  592  444  301</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mydf</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">allm</span><span class="op">$</span><span class="va">train</span><span class="op">$</span><span class="va">labels</span><span class="op">==</span><span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>, <span class="va">pca</span><span class="op">$</span><span class="va">x</span><span class="op">)</span></span>
@@ -133,11 +133,11 @@ glm(formula = y ~ ., family = "binomial", data = mydf)
 Coefficients:
              Estimate Std. Error z value Pr(&gt;|z|)
 (Intercept) -4.55e+00   4.88e-02   -93.2   &lt;2e-16 ***
-PC1          2.56e-03   6.46e-05    39.6   &lt;2e-16 ***
+PC1         -2.56e-03   6.46e-05   -39.6   &lt;2e-16 ***
 PC2          4.91e-03   6.65e-05    73.9   &lt;2e-16 ***
 PC3          1.04e-03   4.56e-05    22.9   &lt;2e-16 ***
-PC4         -3.00e-03   5.49e-05   -54.7   &lt;2e-16 ***
-PC5         -1.61e-03   5.37e-05   -29.9   &lt;2e-16 ***
+PC4          3.00e-03   5.49e-05    54.7   &lt;2e-16 ***
+PC5          1.61e-03   5.37e-05    29.9   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
@@ -154,6 +154,18 @@ Number of Fisher Scoring iterations: 8</code></pre>
 <div class="cell-output-display">
 <div>
 <figure><p><img src="learnMNIST_files/figure-html/chk1-2.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>,<span class="fl">4</span><span class="op">)</span>, mar<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>,<span class="fl">2</span>,<span class="fl">2</span>,<span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">m1</span>, type<span class="op">=</span><span class="st">"response"</span><span class="op">)</span><span class="op">)</span>, <span class="fl">16</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="va">inds</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">16</span><span class="op">)</span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image</a></span><span class="op">(</span><span class="va">im1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="va">allm</span><span class="op">$</span><span class="va">train</span><span class="op">$</span><span class="va">images</span><span class="op">[</span><span class="va">inds</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>,<span class="op">]</span>, <span class="fl">28</span><span class="op">)</span><span class="op">[</span>,<span class="fl">28</span><span class="op">:</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="learnMNIST_files/figure-html/dig-1.png" width="672"></p>
 </figure>
 </div>
 </div>
