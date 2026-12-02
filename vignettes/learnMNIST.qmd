@@ -1,6 +1,12 @@
 ---
 title: learnMNIST vignette 1
 ---
+Today is Dec 2.  We are learning a few things at once.
+
+- how to operate with PRs
+- how the MNIST data are organized
+- how to use various multivariate computations to explore structure
+
 ```{r chk1}
 library(caret)
 library(dslabs)
