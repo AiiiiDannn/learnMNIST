@@ -19,7 +19,7 @@ summary(m1)
 boxplot(split(predict(m1, type="response"), mydf$y))
 ```
 ```{r dig}
-par(mfrow=c(4,4))
+par(mfrow=c(4,4), mar=c(3,2,2,2))
 tail(order(predict(m1, type="response")), 16) -> inds
 for (i in 1:16)image(im1 <- matrix(allm$train$images[inds[i],], 28)[,28:1])
 ```
