@@ -31,3 +31,42 @@ par(mfrow=c(4,4), mar=c(3,2,2,2))
 tail(order(predict(m1, type="response")), 16) -> inds
 for (i in 1:16)image(im1 <- matrix(allm$train$images[inds[i],], 28)[,28:1])
 ```
+
+```{r}
+labels <- factor(allm$train$labels)  # Treat digit labels as categories.
+digit_colors <- hcl.colors(nlevels(labels), "Dark 3")  # Choose a color per digit.
+
+# Save current graphics settings, then widen the right margin for the legend.
+old_par <- par(mar = c(5, 4, 4, 9), xpd = NA)
+
+# Add a little padding around the full range of UMAP coordinates.
+x_limits <- range(u[, 1]) + c(-0.5, 0.5)
+y_limits <- range(u[, 2]) + c(-0.5, 0.5)
+
+plot(
+  u[, 1], u[, 2],
+  xlim = x_limits,
+  ylim = y_limits,
+  col = digit_colors[as.integer(labels)],
+  pch = 16,
+  cex = 0.3,
+  xlab = "UMAP1",
+  ylab = "UMAP2"
+)
+
+# Place the full legend in the extra space to the right of the plot.
+legend(
+  x = par("usr")[2] + 0.03 * diff(par("usr")[1:2]),
+  y = par("usr")[4],
+  xjust = 0,
+  yjust = 1,
+  legend = levels(labels),
+  col = digit_colors,
+  pch = 16,
+  title = "Digit"
+)
+
+par(old_par)  # Restore the original graphics settings.
+
+# AI use: followed AI's suggestions for improvements and explanations, ran in my R studio to debug, added to Github file
+```
